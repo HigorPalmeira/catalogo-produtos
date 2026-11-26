@@ -6,7 +6,7 @@ import { Categoria } from "@/types/Categoria/categoriaTypes";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
-import { Alert, Button, Text, TextInput, View } from "react-native";
+import { Alert, Button, Text, View } from "react-native";
 
 
 export default function Register() {
@@ -57,8 +57,6 @@ export default function Register() {
             quantity: quantity,
             category: category
         };
-
-        console.log(newProduct);
 
         await productsStorage.add(newProduct);
 
