@@ -1,12 +1,13 @@
 import { Produto } from "@/types/Produto/produtoTypes";
-import { Text, View } from "react-native";
+import { Button, Text, View } from "react-native";
 import { styles } from "./styles";
 
 type Props = {
     product: Produto
+    onDetails: () => void
 }
 
-export default function ProdutoCard({ product }: Props) {
+export default function ProdutoCard({ product, onDetails }: Props) {
 
     return (
 
@@ -31,6 +32,11 @@ export default function ProdutoCard({ product }: Props) {
             <Text>
                 Categoria: {product.category}
             </Text>
+
+            <Button
+                title="Ver Detalhes"
+                onPress={onDetails}
+            />
 
         </View>
 

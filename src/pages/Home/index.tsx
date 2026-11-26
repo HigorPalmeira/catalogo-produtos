@@ -34,6 +34,10 @@ export default function Home( { navigation }: Props ) {
     function handleOpenRegister() {
         navigation.navigate("Register");
     }
+
+    function handleOpenDetails() {
+        navigation.navigate("Details");
+    }
     
     useEffect(() => {
         getProducts();
@@ -56,6 +60,7 @@ export default function Home( { navigation }: Props ) {
                     <ProdutoCard
                         // key={item.id}
                         product={item}
+                        onDetails={handleOpenDetails}
                     />
                 }}
 

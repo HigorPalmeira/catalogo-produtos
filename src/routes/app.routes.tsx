@@ -5,6 +5,7 @@ import Register from "@/pages/Register";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { RootStackParamList } from "./navigationTypes";
+import Details from "@/pages/Details";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -38,6 +39,14 @@ export function AppRoutes() {
                 component={Register}
                 options={{
                     title: "Cadastrar Produto",
+                }}
+            />
+
+            <Stack.Screen
+                name="Details"
+                component={Details}
+                options={{
+                    title: "Detalhes do Produto",
                 }}
             />
 
