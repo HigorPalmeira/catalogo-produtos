@@ -56,13 +56,13 @@ export default function Home( { navigation }: Props ) {
                 data={products}
                 keyExtractor={(product) => product.id}
 
-                renderItem={({item}) => {
+                renderItem={({item}) => (
                     <ProdutoCard
                         // key={item.id}
                         product={item}
                         onDetails={handleOpenDetails}
                     />
-                }}
+                )}
 
                 // showsVerticalScrollIndicator={false}
             />
