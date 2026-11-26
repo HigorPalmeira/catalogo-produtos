@@ -30,13 +30,12 @@ export default function Home( { navigation }: Props ) {
 
     }
 
-    
     function handleOpenRegister() {
         navigation.navigate("Register");
     }
 
-    function handleOpenDetails() {
-        navigation.navigate("Details");
+    function handleOpenDetails(product: Produto) {
+        navigation.navigate("Details", product);
     }
     
     useEffect(() => {
@@ -53,6 +52,7 @@ export default function Home( { navigation }: Props ) {
             />
 
             <FlatList
+                style={{flex: 1}}
                 data={products}
                 keyExtractor={(product) => product.id}
 
@@ -60,7 +60,7 @@ export default function Home( { navigation }: Props ) {
                     <ProdutoCard
                         // key={item.id}
                         product={item}
-                        onDetails={handleOpenDetails}
+                        onDetails={() => handleOpenDetails(item)}
                     />
                 )}
 

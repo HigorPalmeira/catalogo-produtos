@@ -3,15 +3,16 @@ import Select from "@/components/Select";
 import { RootStackParamList } from "@/routes/navigationTypes";
 import { productsStorage } from "@/storage/productsStorage";
 import { Categoria } from "@/types/Categoria/categoriaTypes";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useState } from "react";
 import { Alert, Button, Text, View } from "react-native";
 
+type Props = NativeStackScreenProps<
+    RootStackParamList,
+    "Register"
+>;
 
-export default function Register() {
-
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+export default function Register({ navigation, route}: Props) {
 
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");

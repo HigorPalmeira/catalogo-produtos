@@ -4,7 +4,7 @@ import { styles } from "./styles";
 
 type Props = {
     product: Produto
-    onDetails: () => void
+    onDetails: (product: Produto) => void
 }
 
 export default function ProdutoCard({ product, onDetails }: Props) {
@@ -21,13 +21,13 @@ export default function ProdutoCard({ product, onDetails }: Props) {
                 {product.description}
             </Text>
 
-            <Text style={styles.price}>
+            {/* <Text style={styles.price}>
                 R$ {product.price}
-            </Text>
+            </Text> */}
 
-            <Text>
+            {/* <Text>
                 Quantidade: {product.quantity}
-            </Text>
+            </Text> */}
 
             <Text>
                 Categoria: {product.category}
@@ -35,7 +35,7 @@ export default function ProdutoCard({ product, onDetails }: Props) {
 
             <Button
                 title="Ver Detalhes"
-                onPress={onDetails}
+                onPress={() => onDetails(product)}
             />
 
         </View>
